@@ -40,8 +40,8 @@ function StudentProfile() {
       const token = localStorage.getItem('token');
       const ext = format === 'pdf' ? 'pdf' : 'xlsx';
       const url = role === 'teacher' 
-        ? `http://localhost:5000/api/teachers/students/${student.id}/export/${format}`
-        : `http://localhost:5000/api/students/me/export/${format}`;
+        ? `http://localhost:8000/api/teachers/students/${student.id}/export/${format}`
+        : `http://localhost:8000/api/students/me/export/${format}`;
       
       const response = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
@@ -119,7 +119,7 @@ function StudentProfile() {
              {student.photo ? (
                 <img 
                   className="h-36 w-36 rounded-3xl object-cover border-4 border-white/30 shadow-2xl relative transform rotate-3 hover:rotate-0 transition-all" 
-                  src={`http://localhost:5000/uploads/${student.photo}`} 
+                  src={`http://localhost:8000/uploads/${student.photo}`} 
                   alt={student.name} 
                   onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/150'; }}
                 />

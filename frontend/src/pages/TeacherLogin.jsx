@@ -239,7 +239,7 @@ function TeacherRegisterForm() {
     if (form.password.length < 6) return setError('Password must be at least 6 characters');
     setLoading(true);
     try {
-      const resp = await fetch('http://localhost:5000/api/auth/register', {
+      const resp = await fetch('http://localhost:8000/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: form.name, email: form.email, password: form.password, subject: form.subject, department: form.department }),

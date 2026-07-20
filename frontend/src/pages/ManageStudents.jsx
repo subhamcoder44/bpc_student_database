@@ -72,7 +72,7 @@ function ManageStudents() {
   // Export a single student as Excel
   const handleExportStudent = (student) => {
     downloadFile(
-      `http://localhost:5000/api/teachers/students/${student.id}/export/excel`,
+      `http://localhost:8000/api/teachers/students/${student.id}/export/excel`,
       `student_${student.roll_no}_profile.xlsx`
     );
   };
@@ -80,7 +80,7 @@ function ManageStudents() {
   // Export a single student as PDF
   const handleExportStudentPdf = (student) => {
     downloadFile(
-      `http://localhost:5000/api/teachers/students/${student.id}/export/pdf`,
+      `http://localhost:8000/api/teachers/students/${student.id}/export/pdf`,
       `student_${student.roll_no}_profile.pdf`
     );
   };
@@ -90,7 +90,7 @@ function ManageStudents() {
     setExportingAll(true);
     const ext = format === 'pdf' ? 'pdf' : 'xlsx';
     await downloadFile(
-      `http://localhost:5000/api/teachers/export/department/${format}`,
+      `http://localhost:8000/api/teachers/export/department/${format}`,
       `department_${teacherDept}_all_students.${ext}`
     );
     setExportingAll(false);
@@ -182,7 +182,7 @@ function ManageStudents() {
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-12 w-12 relative">
                           {student.photo ? (
-                            <img className="h-12 w-12 rounded-2xl object-cover shadow-sm group-hover:shadow-md transition-shadow" src={`http://localhost:5000/uploads/${student.photo}`} alt="" />
+                            <img className="h-12 w-12 rounded-2xl object-cover shadow-sm group-hover:shadow-md transition-shadow" src={`http://localhost:8000/uploads/${student.photo}`} alt="" />
                           ) : (
                             <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-100 to-indigo-50 flex items-center justify-center text-indigo-700 font-black text-lg border border-indigo-100">
                               {student.name.charAt(0).toUpperCase()}

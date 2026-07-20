@@ -34,7 +34,7 @@ function StudentDashboard() {
   const handleExport = async (format) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/students/me/export/${format}`, {
+      const response = await fetch(`http://localhost:8000/api/students/me/export/${format}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!response.ok) throw new Error('Export failed');
@@ -111,7 +111,7 @@ function StudentDashboard() {
              {profile.photo ? (
                 <img 
                   className="h-36 w-36 rounded-3xl object-cover border-4 border-white/30 shadow-2xl relative transform rotate-3 hover:rotate-0 transition-transform" 
-                  src={`http://localhost:5000/uploads/${profile.photo}`} 
+                  src={`http://localhost:8000/uploads/${profile.photo}`} 
                   alt={profile.name} 
                   onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/150'; }}
                 />

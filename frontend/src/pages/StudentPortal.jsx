@@ -139,7 +139,7 @@ function StudentRegister() {
     if (form.password.length < 6) return setError('Password must be at least 6 characters');
     setLoading(true);
     try {
-      const resp = await fetch('http://localhost:5000/api/auth/register/student', {
+      const resp = await fetch('http://localhost:8000/api/auth/register/student', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
